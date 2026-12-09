@@ -9,7 +9,23 @@ const Platforms = (() => {
 
   function load(levelData) {
     platforms = levelData.platforms.map(p => ({ ...p }));
-    ladders   = levelData.ladders.map(l => ({ ...l }));
+    // Ladder ends follow the real (sloped) girder surface at the ladder's x
+    ladders   = levelData.ladders.map(l => {
+      const top    = surfaceAt(l.x, l.y) ?? l.y;
+      const bottom = surfaceAt(l.x, l.y + l.h) ?? l.y + l.h;
+      return { ...l, y: top, h: bottom - top };
+    });
+  }
+
+  function surfaceAt(x, nearY) {
+    for (const p of platforms) {
+      const localX = x - p.x;
+      if (localX < 0 || localX > p.w) continue;
+      if (p.hasGap && localX >= p.gapStart && localX < p.gapStart + p.gapW) continue;
+      const top = p.y + (p.slope || 0) * localX;
+      if (Math.abs(top - nearY) < 20) return top;
+    }
+    return null;
   }
 
   /* ── DRAW ───────────────────────── */
@@ -153,7 +169,7 @@ const Platforms = (() => {
    * on a lower platform from accidentally grabbing a ladder that starts on that
    * same platform but belongs to the floor above.
    */
-  function getOverlappingLadder(ent) {
+  function getOverlappingLadder(ent, dir) {
     const entMidX = ent.x + ent.w / 2;
     const entFoot = ent.y + ent.h;
     const entHead = ent.y;
@@ -168,6 +184,9 @@ const Platforms = (() => {
       // Player must have their head strictly above the bottom of the ladder
       // and their feet at or below the top + small margin (so they can grab from above)
       if (entHead < ladderBottom && entFoot > ladderTop - 8) {
+        // Only a ladder that leads where the player wants to go (stacked ladders)
+        if (dir === 'up'   && entFoot <= ladderTop + 0.5)    continue;
+        if (dir === 'down' && entFoot >= ladderBottom - 0.5) continue;
         return l;
       }
     }
@@ -176,14 +195,13 @@ const Platforms = (() => {
 
   /**
    * Returns the Y surface a barrel should sit on.
-   * bx = center X of barrel, by = top Y, bh = height, bw = width
-   * Samples multiple X points so wide gaps are detected reliably.
+   * bx = center X of barrel, by = top Y, bh = height
+   * A barrel rests on its center: once the center is over a gap it drops
+   * (sampling its edges let it roll across the 20-40 px gaps of levels 2-4).
    */
-  function getBarrelSurface(bx, by, bh, bw) {
-    const hw = (bw || 20) / 2;
+  function getBarrelSurface(bx, by, bh) {
     const foot = by + bh;
-    // Sample leading edge, center, trailing edge
-    const sampleXs = [bx - hw + 2, bx, bx + hw - 2];
+    const sampleXs = [bx];
 
     for (const p of platforms) {
       const slope = p.slope || 0;

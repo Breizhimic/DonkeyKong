@@ -130,7 +130,10 @@ const Game = (() => {
     const pp = levelData.playerStart;
     const pr = levelData.princessPos;
 
-    Kong.init(kp.x - 26, kp.y - 14, levelData.platforms[4]?.x || 20, levelData.platforms[4]?.w || 340);
+    // Kong patrols the girder under his feet (drawn at kongPos.y + 38)
+    const kPlat = levelData.platforms.find(p =>
+      Math.abs(p.y - (kp.y + 38)) < 10 && kp.x >= p.x && kp.x <= p.x + p.w);
+    Kong.init(kp.x - 26, kp.y - 14, kPlat?.x, kPlat?.w);
     Barrels.init(levelNum, kp.x, kp.y, levelData.barrelSpawnRate);
     Player.init(pp.x, pp.y);
     Particles.clear();

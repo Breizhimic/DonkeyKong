@@ -110,7 +110,10 @@ const UI = (() => {
 
   function showScreen(id) {
     document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
-    document.getElementById(id).classList.add('active');
+    const screen = document.getElementById(id);
+    // Overlays (pause, level complete, game over) live inside #game-screen: keep it shown
+    if (screen.classList.contains('overlay-screen')) document.getElementById('game-screen').classList.add('active');
+    screen.classList.add('active');
     // Pause btn
     const pauseBtn = document.getElementById('btn-pause');
     if (id === 'game-screen') pauseBtn.style.display = 'flex';

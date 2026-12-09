@@ -39,8 +39,9 @@ const Barrels = (() => {
       if (b.dead) { barrels.splice(i, 1); continue; }
 
       // Check if on platform surface (pass width for accurate gap detection)
-      const surf = Platforms.getBarrelSurface(b.x + W / 2, b.y, H, W);
-      if (surf) {
+      const surf = Platforms.getBarrelSurface(b.x + W / 2, b.y, H);
+      // A falling barrel already below a girder's top has missed it: never snap it back up
+      if (surf && (b.onGround || surf.y >= b.y)) {
         b.onGround = true;
         b.y  = surf.y;
         b.vy = 0;
@@ -59,6 +60,13 @@ const Barrels = (() => {
 
       // Rotation
       b.rot += (b.vx / 60) * dt * 3;
+
+      // The bottom girder (y 488 in every level) spans wall to wall:
+      // barrels leave the screen there instead of bouncing forever
+      if ((b.x < 0 || b.x + W > 400) && b.onGround && b.y + H > 480) {
+        barrels.splice(i, 1);
+        continue;
+      }
 
       // Wall behavior: DO NOT bounce — let barrel fall off edge
       // If barrel reaches canvas wall and there's no platform to fall onto,

@@ -62,7 +62,8 @@ const Player = (() => {
       if (invTimer >= INV_DURATION) { invincible = false; invTimer = 0; }
     }
 
-    const ladder = Platforms.getOverlappingLadder({ x, y, w: W, h: H });
+    const ladder = Platforms.getOverlappingLadder({ x, y, w: W, h: H },
+      keys.up ? 'up' : keys.down ? 'down' : null);
 
     // ── Jump input ──────────────────────────
     if (jumpJustPressed && (onGround || onLadder)) {
@@ -92,6 +93,7 @@ const Player = (() => {
         vy = 0;
       }
     } else if (!ladder) {
+      if (onLadder) vy = 0; // left at a ladder end: no leftover climb speed (no hop)
       onLadder = false;
       currentLadder = null;
     }
@@ -112,6 +114,20 @@ const Player = (() => {
     // ── Integrate ────────────────────────────
     x += vx * dt;
     y += vy * dt;
+
+    // ── Ladder ends: step onto the girder instead of popping above it
+    //    (top) or sinking through it (bottom)
+    if (onLadder && currentLadder) {
+      const top = currentLadder.y, bottom = currentLadder.y + currentLadder.h;
+      const atEnd = (vy < 0 && y + H <= top) || (vy > 0 && y + H >= bottom);
+      if (atEnd) {
+        y = (vy < 0 ? top : bottom) - H;
+        vy = 0;
+        onLadder = false;
+        currentLadder = null;
+        onGround = true;
+      }
+    }
 
     // ── Platform landing ─────────────────────
     const landing = Platforms.getLandingPlatform({ x, y, w: W, h: H, vy });
