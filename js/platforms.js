@@ -1,5 +1,5 @@
 /* ============================
-   DONKEY KONG — platforms.js
+   BARREL TOWER — platforms.js
    Render & collision for platforms and ladders
    ============================ */
 

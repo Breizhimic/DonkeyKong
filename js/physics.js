@@ -1,5 +1,5 @@
 /* ============================
-   DONKEY KONG — physics.js
+   BARREL TOWER — physics.js
    Gravity, Jump, Velocity
    ============================ */
 

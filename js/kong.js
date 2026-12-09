@@ -1,6 +1,6 @@
 /* ============================
-   DONKEY KONG — kong.js
-   Donkey Kong AI & rendering
+   BARREL TOWER — kong.js
+   Gorilla AI & rendering
    ============================ */
 
 const Kong = (() => {

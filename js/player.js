@@ -1,6 +1,6 @@
 /* ============================
-   DONKEY KONG — player.js
-   Jumpman — Input, Physics, Rendering
+   BARREL TOWER — player.js
+   Joueur — Input, Physics, Rendering
    ============================ */
 
 const Player = (() => {
@@ -192,13 +192,13 @@ const Player = (() => {
     ctx.shadowColor = '#FF0000';
     ctx.shadowBlur  = state === 'jump' ? 18 : 8;
 
-    drawPixelJumpman(ctx, state, walkFrame, animT);
+    drawPixelPlayer(ctx, state, walkFrame, animT);
 
     ctx.shadowBlur = 0;
     ctx.restore();
   }
 
-  function drawPixelJumpman(ctx, state, frame, t) {
+  function drawPixelPlayer(ctx, state, frame, t) {
     const hW = W / 2, hH = H / 2;
     const jumpOff = state === 'jump' ? -3 : 0;
     const climbY  = state === 'climb' ? Math.sin(t * 10) * 2 : 0;

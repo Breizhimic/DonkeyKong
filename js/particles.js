@@ -1,5 +1,5 @@
 /* ============================
-   DONKEY KONG — particles.js
+   BARREL TOWER — particles.js
    Particle System
    ============================ */
 

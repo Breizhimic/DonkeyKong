@@ -1,5 +1,5 @@
 /* ============================
-   DONKEY KONG — pickups.js
+   BARREL TOWER — pickups.js
    Bonus items: banana, cherry, etc.
    ============================ */
 

@@ -1,5 +1,5 @@
 /* ============================
-   DONKEY KONG — audio.js
+   BARREL TOWER — audio.js
    Web Audio API — 8-bit Arcade
    ============================ */
 

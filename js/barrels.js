@@ -1,5 +1,5 @@
 /* ============================
-   DONKEY KONG — barrels.js
+   BARREL TOWER — barrels.js
    Barrel spawning, physics, rendering
    ============================ */
 

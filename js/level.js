@@ -1,5 +1,5 @@
 /* ============================
-   DONKEY KONG — level.js
+   BARREL TOWER — level.js
    Level definitions & generation
    ============================ */
 

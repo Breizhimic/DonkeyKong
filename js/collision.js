@@ -1,5 +1,5 @@
 /* ============================
-   DONKEY KONG — collision.js
+   BARREL TOWER — collision.js
    AABB collision detection
    ============================ */
 

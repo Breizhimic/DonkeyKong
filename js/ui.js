@@ -1,5 +1,5 @@
 /* ============================
-   DONKEY KONG — ui.js
+   BARREL TOWER — ui.js
    HUD, score popups, screen transitions
    ============================ */
 

@@ -1,5 +1,5 @@
 /* ============================
-   DONKEY KONG — game.js
+   BARREL TOWER — game.js
    Main game loop & orchestration
    ============================ */
 
