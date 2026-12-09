@@ -70,7 +70,7 @@ const LevelData = (() => {
         { x: 220, y: 310, w: 170, h: 14 },
         { x: 10,  y: 250, w: 140, h: 14 },
         { x: 250, y: 250, w: 140, h: 14 },
-        { x: 10,  y: 190, w: 380, h: 14 },
+        { x: 30,  y: 190, w: 340, h: 14 }, // ends 30 px from the walls: barrels (20 px) can drop off, this girder has no gap
         { x: 80,  y: 130, w: 240, h: 14 },
       ],
       ladders: [
@@ -164,7 +164,7 @@ const LevelData = (() => {
         { x: 10,  y: 290, w: 380, h: 14, slope: -0.03, hasGap: true, gapStart: 75, gapW: 70 },
         { x: 10,  y: 225, w: 180, h: 14 },
         { x: 210, y: 225, w: 180, h: 14 },
-        { x: 10,  y: 160, w: 380, h: 14 },
+        { x: 30,  y: 160, w: 340, h: 14 }, // ends 30 px from the walls: barrels (20 px) can drop off, this girder has no gap
         { x: 100, y: 100, w: 200, h: 14 },
       ],
       ladders: [
